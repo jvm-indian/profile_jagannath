@@ -255,19 +255,54 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'civic-pulse',
     index: '06',
-    stripTitle: ['Civic Pulse', 'Public Repository'],
-    title: 'Civic Pulse',
-    roleOrMeta: 'GitHub Repository · jvm-indian/CIVIC_PULSE',
-    category: 'Full-Stack',
+    stripTitle: ['CivicPulse', 'Civic Grid AI'],
+    title: "CivicPulse — The Neighborhood's Immune System",
+    roleOrMeta: 'Full-Stack · React 19, Express, Gemini Vision, Firebase, Google Maps',
+    category: 'AI & Vision',
     stripDescription:
-      'Civic technology project published on GitHub. Explore the source repository directly for architecture and implementation details.',
+      'Bengaluru civic infrastructure platform with AI photo diagnostics, live Google Maps grid, repair audits, 1-tap complaint kits, and 14-language support.',
     summary:
-      'Additional project requested for inclusion in the portfolio index. Source code and documentation are hosted publicly on GitHub.',
-    stack: ['GitHub', 'Open Source'],
+      'Full-stack civic infrastructure reporting and monitoring platform built for Bengaluru. Citizens browse neighborhood issues on an interactive map without logging in, submit Gemini Vision photo reports, audit municipal fixes, generate formal escalation complaints, and track civic reputation—with real-time 14-language translation.',
+    stack: [
+      'React 19',
+      'TypeScript',
+      'Vite',
+      'Tailwind CSS v4',
+      'Express',
+      'Gemini API (gemini-3.5-flash)',
+      'Firebase Auth',
+      'Cloud Firestore',
+      'Google Maps Platform',
+      'Google Translate',
+      'Vercel',
+    ],
     iconKey: 'pulse',
+    liveUrl: 'https://civic-pulse-swart-five.vercel.app/',
     githubUrl: 'https://github.com/jvm-indian/CIVIC_PULSE',
     highlights: [
-      'Publicly available repository under github.com/jvm-indian/CIVIC_PULSE.',
+      'Immune Grid Map with Google Maps (@vis.gl/react-google-maps AdvancedMarker & Pin) plus an Offline Schematic Grid fallback, showing issue severity, urgency score, age, spread risk, suggested authority (BBMP, BWSSB, BESCOM), timeline, comments, and verification voting.',
+      'AI Smart Reporter (login-gated) with geolocation and /api/analyze-issue: Gemini Vision returns structured JSON diagnostics (issue_type, severity, estimated_age_days, spread_risk, spread_prediction, civic_urgency_score, suggested_authority, ai_summary).',
+      'Resolution Proof & AI Audit plus 1-Tap Complaint Kit Generator: audits after-fix photos for workmanship and remaining risk, runs community Fixed / Not Fixed voting, and drafts a formal letter, WhatsApp message, email, and social post.',
+      'Neighborhood Health Score Dashboard across 4 Bengaluru zones—Whitefield Tech Corridor (D, 58), Koramangala Commercial Hub (C, 76), Indiranagar Residential Ring (B, 89), and HSR Layout Sector 3 (B, 81)—with /api/predict-cluster cascade alerts.',
+      'Civic Reputation & Rewards Ledger (Bronze to Guardian of Community, 0–100 trust score, leaderboard) and Conversational AI Civic Oracle backed by /api/chat (gemini-3.5-flash).',
+      'Editorial LoginGate (Email/Password, Register, Passcode CIVIC2026, Google OAuth) and top-bar Google Translate Widget supporting 14 regional and international languages.',
+    ],
+    architectureNotes: [
+      {
+        label: 'Anti-Spam & Deduplication',
+        value:
+          'Server-side checks in server.ts: exact-coordinate 24h duplicate block (~10m), global 24h user cooldown, Haversine 300m same-user duplicate block, max 5 unresolved complaints per user, and 100m community duplicate upvote prompt.',
+      },
+      {
+        label: 'Backend & Persistence',
+        value:
+          'Express API (dist/server.cjs) exposing 12 /api/* endpoints backed by Cloud Firestore (issues collection, automatic mock seeder disabled) with in-memory fallback and graceful Gemini fallback simulations.',
+      },
+      {
+        label: 'Core Views',
+        value:
+          'CivicNerveCenter.tsx hosts 5 views: Immune Grid Map, AI Smart Reporter, Sector Health Dashboard, Civic Reputation Ledger, and AI Civic Oracle.',
+      },
     ],
   },
 ];
@@ -322,7 +357,13 @@ export const ALL_DEPLOYED_LINKS = [
     host: 'student-tracker-gamma-eight.vercel.app',
   },
   {
-    label: 'Civic Pulse (GitHub)',
+    label: 'CivicPulse (Live)',
+    group: 'AI & Vision',
+    url: 'https://civic-pulse-swart-five.vercel.app/',
+    host: 'civic-pulse-swart-five.vercel.app',
+  },
+  {
+    label: 'CivicPulse (GitHub)',
     group: 'Source',
     url: 'https://github.com/jvm-indian/CIVIC_PULSE',
     host: 'github.com/jvm-indian/CIVIC_PULSE',
